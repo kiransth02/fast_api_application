@@ -1,0 +1,235 @@
+2026-05-11 18:42:56,875 | INFO | app.db | Database connection established successfully
+2026-05-11 18:42:56,877 | INFO | app.main | Application startup complete
+2026-05-11 18:47:10,845 | INFO | app.db | Database session opened
+2026-05-11 18:47:10,899 | ERROR | app.db | Database session error
+Traceback (most recent call last):
+  File "C:\Users\Dell\OneDrive\Desktop\AI_fellowship\fast_api_application\app\db\database.py", line 31, in get_db
+    yield db
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\concurrency.py", line 29, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py", line 723, in app
+    raise validation_error
+fastapi.exceptions.RequestValidationError: 1 validation error:
+  {'type': 'int_parsing', 'loc': ('path', 'customer_number'), 'msg': 'Input should be a valid integer, unable to parse string as an integer', 'input': 'count'}
+
+  File "C:\Users\Dell\OneDrive\Desktop\AI_fellowship\fast_api_application\app\router\router.py", line 28, in read_customer
+    GET /customers/{customer_number}
+2026-05-11 18:47:11,190 | INFO | app.db | Database session closed
+2026-05-11 18:47:11,199 | WARNING | app.main | Validation error for /customers/count: [{'type': 'int_parsing', 'loc': ('path', 'customer_number'), 'msg': 'Input should be a valid integer, unable to parse string as an integer', 'input': 'count'}]
+2026-05-11 18:59:24,448 | INFO | app.db | Database connection established successfully
+2026-05-11 18:59:24,450 | INFO | app.main | Application startup complete
+2026-05-11 18:59:34,671 | INFO | app.db | Database connection established successfully
+2026-05-11 18:59:34,673 | INFO | app.main | Application startup complete
+2026-05-11 19:00:24,367 | INFO | app.db | Database session opened
+2026-05-11 19:00:24,380 | INFO | app.router | GET /customers skip=0 limit=10
+2026-05-11 19:00:24,381 | INFO | app.crud | Listing customers skip=0 limit=10
+2026-05-11 19:00:24,620 | INFO | app.db | Database session closed
+2026-05-11 19:00:53,465 | INFO | app.db | Database session opened
+2026-05-11 19:00:53,469 | INFO | app.router | POST /customers
+2026-05-11 19:00:53,505 | ERROR | app.crud | Failed to create customer
+Traceback (most recent call last):
+  File "C:\Users\Dell\OneDrive\Desktop\AI_fellowship\fast_api_application\app\crud.py", line 48, in create_customer
+    db.commit()
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 1311, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 1286, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\persistence.py", line 76, in save_obj
+    for table, mapper in base_mapper._sorted_tables.items():
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\langhelpers.py", line 1235, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\mapper.py", line 4073, in _sorted_tables
+    sorted_ = sql_util.sort_tables(
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\ddl.py", line 1318, in sort_tables
+    for (t, fkcs) in sort_tables_and_constraints(
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\ddl.py", line 1388, in sort_tables_and_constraints
+    filtered = filter_fn(fkc)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\ddl.py", line 1308, in _skip_fn
+    if fixed_skip_fn(fk):
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\mapper.py", line 4056, in skip
+    dep = table_to_mapper.get(fk.column.table)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\langhelpers.py", line 1123, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\schema.py", line 3199, in column
+    return self._resolve_column()
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\schema.py", line 3222, in _resolve_column
+    raise exc.NoReferencedTableError(
+sqlalchemy.exc.NoReferencedTableError: Foreign key associated with column 'customers.salesRepEmployeeNumber' could not find table 'employees' with which to generate a foreign key to target column 'employeeNumber'
+2026-05-11 19:00:54,353 | ERROR | app.db | Database session error
+Traceback (most recent call last):
+  File "C:\Users\Dell\OneDrive\Desktop\AI_fellowship\fast_api_application\app\db\database.py", line 31, in get_db
+    yield db
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\concurrency.py", line 29, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py", line 330, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+  File "C:\Users\Dell\OneDrive\Desktop\AI_fellowship\fast_api_application\app\router\router.py", line 50, in create_customer
+    return crud.create_customer(db, customer_in)
+  File "C:\Users\Dell\OneDrive\Desktop\AI_fellowship\fast_api_application\app\crud.py", line 48, in create_customer
+    db.commit()
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 1311, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 1286, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\persistence.py", line 76, in save_obj
+    for table, mapper in base_mapper._sorted_tables.items():
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\langhelpers.py", line 1235, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\mapper.py", line 4073, in _sorted_tables
+    sorted_ = sql_util.sort_tables(
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\ddl.py", line 1318, in sort_tables
+    for (t, fkcs) in sort_tables_and_constraints(
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\ddl.py", line 1388, in sort_tables_and_constraints
+    filtered = filter_fn(fkc)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\ddl.py", line 1308, in _skip_fn
+    if fixed_skip_fn(fk):
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\mapper.py", line 4056, in skip
+    dep = table_to_mapper.get(fk.column.table)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\langhelpers.py", line 1123, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\schema.py", line 3199, in column
+    return self._resolve_column()
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\schema.py", line 3222, in _resolve_column
+    raise exc.NoReferencedTableError(
+sqlalchemy.exc.NoReferencedTableError: Foreign key associated with column 'customers.salesRepEmployeeNumber' could not find table 'employees' with which to generate a foreign key to target column 'employeeNumber'
+2026-05-11 19:00:54,443 | INFO | app.db | Database session closed
+2026-05-11 19:01:40,979 | INFO | app.db | Database session opened
+2026-05-11 19:01:40,981 | INFO | app.router | GET /orders/count
+2026-05-11 19:01:40,996 | INFO | app.crud | Count query start for orders
+2026-05-11 19:01:41,104 | INFO | app.crud | Count query complete for orders -> 326
+2026-05-11 19:01:41,104 | INFO | app.router | GET /orders/count -> 200
+2026-05-11 19:01:41,119 | INFO | app.db | Database session closed
+2026-05-11 19:02:36,804 | INFO | app.db | Database session opened
+2026-05-11 19:02:36,818 | INFO | app.router | GET /products/count
+2026-05-11 19:02:36,818 | INFO | app.crud | Count query start for products
+2026-05-11 19:02:36,869 | INFO | app.crud | Count query complete for products -> 110
+2026-05-11 19:02:36,871 | INFO | app.router | GET /products/count -> 200
+2026-05-11 19:02:36,893 | INFO | app.db | Database session closed
+2026-05-11 19:03:03,058 | INFO | app.db | Database session opened
+2026-05-11 19:03:03,062 | INFO | app.router | GET /employees/count
+2026-05-11 19:03:03,064 | INFO | app.crud | Count query start for employees
+2026-05-11 19:03:03,084 | INFO | app.crud | Count query complete for employees -> 23
+2026-05-11 19:03:03,084 | INFO | app.router | GET /employees/count -> 200
+2026-05-11 19:03:03,092 | INFO | app.db | Database session closed
+2026-05-11 19:03:48,263 | INFO | app.db | Database session opened
+2026-05-11 19:03:48,265 | INFO | app.router | GET /offices/count
+2026-05-11 19:03:48,266 | INFO | app.crud | Count query start for offices
+2026-05-11 19:03:48,290 | INFO | app.crud | Count query complete for offices -> 7
+2026-05-11 19:03:48,290 | INFO | app.router | GET /offices/count -> 200
+2026-05-11 19:03:48,298 | INFO | app.db | Database session closed
+2026-05-11 19:04:10,478 | INFO | app.db | Database session opened
+2026-05-11 19:04:10,480 | INFO | app.router | GET /payments/count
+2026-05-11 19:04:10,481 | INFO | app.crud | Count query start for payments
+2026-05-11 19:04:10,510 | INFO | app.crud | Count query complete for payments -> 273
+2026-05-11 19:04:10,510 | INFO | app.router | GET /payments/count -> 200
+2026-05-11 19:04:10,520 | INFO | app.db | Database session closed
+2026-05-11 19:04:32,725 | INFO | app.db | Database session opened
+2026-05-11 19:04:32,727 | INFO | app.router | GET /orderdetails/count
+2026-05-11 19:04:32,727 | INFO | app.crud | Count query start for orderdetails
+2026-05-11 19:04:32,764 | INFO | app.crud | Count query complete for orderdetails -> 2996
+2026-05-11 19:04:32,764 | INFO | app.router | GET /orderdetails/count -> 200
+2026-05-11 19:04:32,773 | INFO | app.db | Database session closed
+2026-05-11 19:04:57,000 | INFO | app.db | Database session opened
+2026-05-11 19:04:57,005 | INFO | app.router | GET /productlines/count
+2026-05-11 19:04:57,005 | INFO | app.crud | Count query start for productlines
+2026-05-11 19:04:57,033 | INFO | app.crud | Count query complete for productlines -> 7
+2026-05-11 19:04:57,033 | INFO | app.router | GET /productlines/count -> 200
+2026-05-11 19:04:57,041 | INFO | app.db | Database session closed
+2026-05-11 19:05:14,867 | INFO | app.router | GET /overall_counts
+2026-05-11 19:05:14,868 | INFO | app.router | Started 8 count tasks for /overall_counts
+2026-05-11 19:05:14,952 | INFO | app.crud | Count query start for customers
+2026-05-11 19:05:14,954 | INFO | app.crud | Count query start for orders
+2026-05-11 19:05:14,959 | INFO | app.crud | Count query start for products
+2026-05-11 19:05:14,976 | INFO | app.crud | Count query complete for customers -> 122
+2026-05-11 19:05:14,978 | INFO | app.crud | Count query start for employees
+2026-05-11 19:05:14,980 | INFO | app.crud | Count query start for offices
+2026-05-11 19:05:14,980 | INFO | app.crud | Count query start for payments
+2026-05-11 19:05:14,983 | INFO | app.crud | Count query start for orderdetails
+2026-05-11 19:05:14,985 | INFO | app.crud | Count query start for productlines
+2026-05-11 19:05:14,989 | INFO | app.crud | Count query complete for offices -> 7
+2026-05-11 19:05:15,202 | INFO | app.crud | Count query complete for payments -> 273
+2026-05-11 19:05:15,203 | INFO | app.crud | Count query complete for employees -> 23
+2026-05-11 19:05:15,204 | INFO | app.crud | Count query complete for orders -> 326
+2026-05-11 19:05:15,204 | INFO | app.crud | Count query complete for orderdetails -> 2996
+2026-05-11 19:05:15,204 | INFO | app.crud | Count query complete for productlines -> 7
+2026-05-11 19:05:15,205 | INFO | app.crud | Count query complete for products -> 110
+2026-05-11 19:05:15,213 | INFO | app.router | asyncio.gather completed for /overall_counts
+2026-05-11 19:05:15,214 | INFO | app.router | GET /overall_counts -> 200 in 0.3469s
+2026-05-11 19:33:43,468 | INFO | app.db | Database connection established successfully
+2026-05-11 19:33:43,469 | INFO | app.main | Application startup complete
+2026-05-11 19:33:46,842 | INFO | app.db | Database connection established successfully
+2026-05-11 19:33:46,842 | INFO | app.main | Application startup complete
+2026-05-11 19:33:49,976 | INFO | app.db | Database connection established successfully
+2026-05-11 19:33:49,977 | INFO | app.main | Application startup complete
+2026-05-11 19:33:55,907 | INFO | app.db | Database connection established successfully
+2026-05-11 19:33:55,908 | INFO | app.main | Application startup complete
+2026-05-11 19:34:40,395 | INFO | app.db | Database connection established successfully
+2026-05-11 19:34:40,396 | INFO | app.main | Application startup complete
+2026-05-11 19:34:43,240 | INFO | app.db | Database connection established successfully
+2026-05-11 19:34:43,240 | INFO | app.main | Application startup complete
+2026-05-11 19:34:46,020 | INFO | app.db | Database connection established successfully
+2026-05-11 19:34:46,209 | INFO | app.main | Application startup complete
+2026-05-11 19:36:10,667 | INFO | app.db | Database connection established successfully
+2026-05-11 19:36:10,669 | INFO | app.main | Application startup complete
+2026-05-11 19:36:13,893 | INFO | app.db | Database connection established successfully
+2026-05-11 19:36:13,893 | INFO | app.main | Application startup complete
+2026-05-11 19:37:36,533 | INFO | app.db | Database connection established successfully
+2026-05-11 19:37:36,535 | INFO | app.main | Application startup complete
+2026-05-11 19:37:39,169 | INFO | app.db | Database connection established successfully
+2026-05-11 19:37:39,171 | INFO | app.main | Application startup complete
+2026-05-11 19:42:47,956 | INFO | app.db | Database connection established successfully
+2026-05-11 19:42:47,957 | INFO | app.main | Application startup complete
